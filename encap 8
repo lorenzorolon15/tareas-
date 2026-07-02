@@ -1,0 +1,35 @@
+import math
+
+class Banco:
+    def __init__(self, nombre: str, tasa_interes: float):
+        """
+        Inicializa el banco.
+        :param nombre: Nombre de la institución.
+        :param tasa_interes: Tasa de interés anual expresada en porcentaje (ej: 5 para 5%).
+        """
+        self.nombre = nombre
+        self.tasa_interes = tasa_interes / 100  # Convertimos el porcentaje a decimal
+
+    def calcular_interes(self, cantidad: float, años: float) -> float:
+        """
+        Calcula el interés ganado sobre una cantidad en un periodo de años.
+        Fórmula: Interés = Cantidad * ((1 + tasa)^años - 1)
+        """
+        if cantidad < 0 or años < 0:
+            raise ValueError("La cantidad y el tiempo no pueden ser negativos.")
+            
+        capital_final = cantidad * ((1 + self.tasa_interes) ** años)
+        interes_ganado = capital_final - cantidad
+        return round(interes_ganado, 2)
+
+    def tiempo_para_duplicar(self) -> float:
+        """
+        Calcula el tiempo estimado en años para duplicar cualquier cantidad de dinero.
+        Fórmula matemática: t = ln(2) / ln(1 + r)
+        """
+        if self.tasa_interes <= 0:
+            return float('inf')  # Si no hay interés, nunca se duplicará
+            
+        # Usamos logaritmos para despejar el tiempo en la fórmula de interés compuesto
+        tiempo_años = math.log(2) / math.log(1 + self.tasa_interes)
+        return round(tiempo_años, 2)
